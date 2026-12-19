@@ -1,0 +1,22 @@
+{
+  "name": "cloudpulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CloudPulse - real-time visibility into your cloud infrastructure (simulation-based MERN monitoring dashboard)",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "dev": "concurrently -n api,web -c blue,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "start:server": "npm start --prefix server",
+    "build:client": "npm run build --prefix client",
+    "test:server": "npm test --prefix server",
+    "test:client": "npm test --prefix client",
+    "test": "npm run test:server && npm run test:client",
+    "seed": "npm run seed --prefix server",
+    "seed:reset": "npm run seed --prefix server -- --reset"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

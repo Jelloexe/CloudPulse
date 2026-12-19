@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-bg text-slate-200 font-sans antialiased; color-scheme: dark; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { @apply bg-line rounded; }
+}
+
+@layer components {
+  .card { @apply bg-surface border border-line rounded-xl; }
+  .input { @apply w-full bg-panel border border-line rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-60; }
+  .label { @apply block text-xs font-medium text-slate-400 mb-1.5; }
+  .th { @apply text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 px-4 py-3 whitespace-nowrap; }
+  .td { @apply px-4 py-3 text-sm whitespace-nowrap; }
+  .compact .td { @apply py-1.5; }
+}
