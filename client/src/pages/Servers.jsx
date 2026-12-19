@@ -14,7 +14,6 @@ import ErrorMessage from '../components/common/ErrorMessage';
 import EmptyState from '../components/common/EmptyState';
 import Select from '../components/common/Select';
 import Pagination from '../components/common/Pagination';
-import SimulatedBadge from '../components/common/SimulatedBadge';
 import ServerForm from '../components/servers/ServerForm';
 import ServerTable from '../components/servers/ServerTable';
 import ServerCard from '../components/servers/ServerCard';
@@ -60,7 +59,7 @@ export default function Servers() {
     setSaving(true);
     try {
       if (formState.server) { await serverService.update(formState.server._id, payload); toast.success('Server updated'); }
-      else { await serverService.create(payload); toast.success('Server created — simulated metrics will start shortly'); }
+      else { await serverService.create(payload); toast.success('Server created — metric collection will start shortly'); }
       setFormState(null);
       refresh();
     } catch (err) {
@@ -85,8 +84,7 @@ export default function Servers() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div><SimulatedBadge /></div>
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <Button icon={Plus} onClick={() => setFormState({})}>Add server</Button>
       </div>
 
@@ -102,7 +100,7 @@ export default function Servers() {
 
       {loading ? <LoadingSpinner label="Loading servers…" /> : error && !data.data.length ? <ErrorMessage message={error} onRetry={refresh} /> : data.data.length === 0 ? (
         <div className="card"><EmptyState icon={Server} title={hasFilters ? 'No servers match your filters' : 'No servers yet'}
-          description={hasFilters ? 'Try adjusting or clearing the filters.' : 'Add a server to start generating simulated metrics.'}
+          description={hasFilters ? 'Try adjusting or clearing the filters.' : 'Add a server to start monitoring resource metrics.'}
           action={hasFilters ? <Button variant="secondary" onClick={() => { clearSearch(); setFilters({ region: '', environment: '', status: '' }); }}>Clear filters</Button> : <Button icon={Plus} onClick={() => setFormState({})}>Add server</Button>} /></div>
       ) : (
         <>
@@ -116,7 +114,7 @@ export default function Servers() {
         {formState && <ServerForm initial={formState.server} onSubmit={save} onCancel={() => setFormState(null)} submitting={saving} submitLabel={formState.server ? 'Save changes' : 'Create server'} />}
       </Modal>
       <ConfirmDialog open={!!toDelete} title="Delete server" confirmLabel="Delete" loading={deleting} onCancel={() => setToDelete(null)} onConfirm={confirmDelete}
-        message={`Delete "${toDelete?.name}"? Its simulated metric history and alerts will be permanently removed.`} />
+        message={`Delete "${toDelete?.name}"? Its metric history and alerts will be permanently removed.`} />
     </div>
   );
 }

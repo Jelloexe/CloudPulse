@@ -13,11 +13,11 @@ import { generateMetrics } from '../utils/generateMetrics.js';
 export const DEMO = { name: 'Demo User', email: 'demo@cloudpulse.dev', password: 'Demo@12345' };
 
 const SERVERS = [
-  { name: 'api-prod-01', hostname: 'api-prod-01.us-east.example.internal', region: 'us-east-1', environment: 'Production', description: 'Primary production API node (simulated)', thresholds: { cpu: 80, memory: 85, disk: 85, network: 900 } },
-  { name: 'db-prod-01', hostname: 'db-prod-01.eu-west.example.internal', region: 'eu-west-1', environment: 'Production', description: 'Production database host (simulated)', thresholds: { cpu: 75, memory: 85, disk: 80, network: 700 } },
-  { name: 'web-staging-01', hostname: 'web-staging-01.ap-south.example.internal', region: 'ap-south-1', environment: 'Staging', description: 'Staging web frontend (simulated)', thresholds: { cpu: 80, memory: 80, disk: 85, network: 600 } },
-  { name: 'worker-staging-02', hostname: 'worker-staging-02.us-west.example.internal', region: 'us-west-2', environment: 'Staging', description: 'Background job worker (simulated)', thresholds: { cpu: 70, memory: 80, disk: 85, network: 500 } },
-  { name: 'dev-sandbox-01', hostname: 'dev-sandbox-01.eu-central.example.internal', region: 'eu-central-1', environment: 'Development', description: 'Developer sandbox (simulated)', thresholds: { cpu: 85, memory: 85, disk: 90, network: 400 } },
+  { name: 'api-prod-01', hostname: 'api-prod-01.us-east.example.internal', region: 'us-east-1', environment: 'Production', description: 'Primary production API node', thresholds: { cpu: 80, memory: 85, disk: 85, network: 900 } },
+  { name: 'db-prod-01', hostname: 'db-prod-01.eu-west.example.internal', region: 'eu-west-1', environment: 'Production', description: 'Production database host', thresholds: { cpu: 75, memory: 85, disk: 80, network: 700 } },
+  { name: 'web-staging-01', hostname: 'web-staging-01.ap-south.example.internal', region: 'ap-south-1', environment: 'Staging', description: 'Staging web frontend', thresholds: { cpu: 80, memory: 80, disk: 85, network: 600 } },
+  { name: 'worker-staging-02', hostname: 'worker-staging-02.us-west.example.internal', region: 'us-west-2', environment: 'Staging', description: 'Background job worker', thresholds: { cpu: 70, memory: 80, disk: 85, network: 500 } },
+  { name: 'dev-sandbox-01', hostname: 'dev-sandbox-01.eu-central.example.internal', region: 'eu-central-1', environment: 'Development', description: 'Developer sandbox', thresholds: { cpu: 85, memory: 85, disk: 90, network: 400 } },
 ];
 
 export async function seed({ reset = false } = {}) {
@@ -81,7 +81,7 @@ export async function seed({ reset = false } = {}) {
       const label = a.metricType[0].toUpperCase() + a.metricType.slice(1);
       const alert = await Alert.create({
         serverId: a.s._id, owner: user._id, metricType: a.metricType, severity: a.severity,
-        message: `${label} at ${a.value}${unit} exceeded threshold of ${a.threshold}${unit} (simulated)`,
+        message: `${label} at ${a.value}${unit} exceeded threshold of ${a.threshold}${unit}`,
         value: a.value, threshold: a.threshold, status: a.status, resolvedAt: a.resolved || null, resolvedBy: a.resolved ? user._id : null,
         createdAt: a.at, updatedAt: a.resolved || a.at,
       });

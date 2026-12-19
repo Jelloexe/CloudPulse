@@ -22,7 +22,7 @@ export default function DashboardServerTable({ servers = [] }) {
         <Link to="/servers" className="text-xs text-accent hover:underline">Manage servers</Link>
       </div>
       {servers.length === 0 ? (
-        <EmptyState icon={Server} title="No servers match" description="Add a server to start generating simulated metrics." />
+        <EmptyState icon={Server} title="No servers match" description="Add a server to start monitoring resource metrics." />
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full">

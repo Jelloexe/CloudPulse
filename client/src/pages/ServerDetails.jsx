@@ -15,7 +15,6 @@ import LoadingSpinner from '../components/common/LoadingSpinner';
 import ErrorMessage from '../components/common/ErrorMessage';
 import StatusBadge from '../components/common/StatusBadge';
 import Select from '../components/common/Select';
-import SimulatedBadge from '../components/common/SimulatedBadge';
 import ServerForm from '../components/servers/ServerForm';
 import ResourceChart from '../components/dashboard/ResourceChart';
 import { UsageCell } from '../components/dashboard/ServerTable';
@@ -89,7 +88,7 @@ export default function ServerDetails() {
 
       <div className="card p-5 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="flex items-center gap-3 flex-wrap"><h2 className="text-xl font-semibold text-white">{server.name}</h2><StatusBadge status={server.status} /><SimulatedBadge /></div>
+          <div className="flex items-center gap-3 flex-wrap"><h2 className="text-xl font-semibold text-white">{server.name}</h2><StatusBadge status={server.status} /></div>
           <p className="text-sm text-slate-400 font-mono mt-1">{server.hostname}</p>
           {server.description && <p className="text-sm text-slate-400 mt-2 max-w-2xl">{server.description}</p>}
         </div>

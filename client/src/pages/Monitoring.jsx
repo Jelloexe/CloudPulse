@@ -7,7 +7,6 @@ import usePolling from '../hooks/usePolling';
 import useRefreshInterval from '../hooks/useRefreshInterval';
 import ResourceChart from '../components/dashboard/ResourceChart';
 import Select from '../components/common/Select';
-import SimulatedBadge from '../components/common/SimulatedBadge';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import ErrorMessage from '../components/common/ErrorMessage';
 import { TIME_RANGES, formatDateTime, formatTime } from '../utils/formatters';
@@ -75,13 +74,11 @@ export default function Monitoring() {
           </>
         )}
         <div className="ml-auto flex flex-col items-end gap-1.5">
-          <SimulatedBadge />
           <span className="text-xs text-slate-500 flex items-center gap-1.5"><RefreshCw size={12} className={refreshing ? 'animate-spin text-accent-cyan' : ''} />
             {updatedAt ? `Updated ${formatTime(updatedAt)}` : 'Not loaded'}{interval > 0 && ` · every ${interval / 1000}s`}</span>
         </div>
       </div>
       {isCustom && !customValid && <p className="text-sm text-amber-400">Select a valid custom start and end time (start must be before end).</p>}
-      <p className="text-xs text-slate-500 -mt-3">Metrics shown are produced by CloudPulse’s simulation engine and stored in MongoDB. They do not reflect any real cloud infrastructure.</p>
 
       {loading ? <LoadingSpinner label="Loading metrics…" /> : error && points.length === 0 ? <ErrorMessage message={error} onRetry={refresh} /> : (
         <>

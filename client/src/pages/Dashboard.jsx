@@ -12,7 +12,6 @@ import RecentAlerts from '../components/dashboard/RecentAlerts';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import ErrorMessage from '../components/common/ErrorMessage';
 import EmptyState from '../components/common/EmptyState';
-import SimulatedBadge from '../components/common/SimulatedBadge';
 import Select from '../components/common/Select';
 import { Link } from 'react-router-dom';
 import { TIME_RANGES, formatDateTime, formatTime, timeAgo } from '../utils/formatters';
@@ -53,7 +52,6 @@ export default function Dashboard() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex items-center gap-3 flex-wrap">
-          <SimulatedBadge />
           <span className="text-xs text-slate-500 flex items-center gap-1.5">
             <RefreshCw size={12} className={refreshing ? 'animate-spin text-accent-cyan' : ''} />
             Last updated: <span data-testid="last-updated" title={formatDateTime(stats.lastUpdated)}>{formatTime(stats.lastUpdated)}</span>
@@ -69,14 +67,14 @@ export default function Dashboard() {
       {error && <ErrorMessage message={`Refresh failed: ${error}`} onRetry={refresh} />}
 
       {servers.length === 0 ? (
-        <div className="card"><EmptyState icon={Server} title="No servers yet" description="Register your first server and CloudPulse will start generating simulated metrics for it."
+        <div className="card"><EmptyState icon={Server} title="No servers yet" description="Register your first server to begin monitoring its resource metrics."
           action={<Link to="/servers" className="text-sm text-accent hover:underline">Add a server →</Link>} /></div>
       ) : null}
 
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         <MetricCard label="Total Servers" value={stats.totalServers} icon={Server} tone="blue" hint={`${stats.warningServers} with warnings`} />
         <MetricCard label="Online Servers" value={stats.onlineServers} icon={CheckCircle2} tone="green" hint="Healthy and reporting" />
-        <MetricCard label="Offline Servers" value={stats.offlineServers} icon={WifiOff} tone="red" hint="Simulated outages" />
+        <MetricCard label="Offline Servers" value={stats.offlineServers} icon={WifiOff} tone="red" hint="Unreachable hosts" />
         <MetricCard label="Active Alerts" value={stats.activeAlerts} icon={BellRing} tone="amber" hint={`${stats.criticalAlerts} critical`} />
       </div>
 

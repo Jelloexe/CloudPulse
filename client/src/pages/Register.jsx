@@ -48,7 +48,7 @@ export default function Register() {
   const Err = ({ k }) => (errors[k] ? <p className="mt-1 text-xs text-red-400">{errors[k]}</p> : null);
 
   return (
-    <AuthShell title="Create your account" subtitle="Start exploring simulated infrastructure monitoring"
+    <AuthShell title="Create your account" subtitle="Monitor your cloud infrastructure in real time"
       footer={<>Already have an account? <Link to="/login" className="text-accent hover:underline">Sign in</Link></>}>
       <form onSubmit={submit} noValidate className="space-y-4">
         {apiError && <div role="alert" className="rounded-lg border border-crit/30 bg-crit/10 px-3 py-2 text-sm text-red-300">{apiError}</div>}

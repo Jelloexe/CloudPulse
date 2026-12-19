@@ -28,7 +28,6 @@ describe('Dashboard', () => {
     expect(screen.getByTestId('metric-offline-servers')).toHaveTextContent('1');
     expect(screen.getByText('Degraded')).toBeInTheDocument();
     expect(screen.getAllByTestId('chart')).toHaveLength(4);
-    expect(screen.getAllByText(/simulated data/i).length).toBeGreaterThan(0);
   });
 
   it('shows an error state when the API fails', async () => {

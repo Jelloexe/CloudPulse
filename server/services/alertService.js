@@ -34,7 +34,7 @@ export async function evaluateMetricAlerts(server, metric) {
   const results = [];
   for (const b of breaches) {
     const unit = b.metricType === 'network' ? ' Mbps' : '%';
-    const message = `${label[b.metricType]} at ${b.value}${unit} exceeded threshold of ${b.threshold}${unit} (simulated)`;
+    const message = `${label[b.metricType]} at ${b.value}${unit} exceeded threshold of ${b.threshold}${unit}`;
     results.push(await raiseAlert(server, { ...b, message }));
   }
   return { breaches, results };
@@ -43,7 +43,7 @@ export async function evaluateMetricAlerts(server, metric) {
 export async function raiseOfflineAlert(server) {
   return raiseAlert(server, {
     metricType: 'availability', severity: 'critical', value: 0, threshold: 1,
-    message: `${server.name} is unreachable (simulated outage)`,
+    message: `${server.name} is unreachable`,
   });
 }
 

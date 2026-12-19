@@ -14,7 +14,6 @@ import ErrorMessage from '../components/common/ErrorMessage';
 import EmptyState from '../components/common/EmptyState';
 import Pagination from '../components/common/Pagination';
 import ConfirmDialog from '../components/common/ConfirmDialog';
-import SimulatedBadge from '../components/common/SimulatedBadge';
 import { getErrorMessage as errMsg } from '../services/api';
 
 export default function Alerts() {
@@ -50,10 +49,9 @@ export default function Alerts() {
 
   return (
     <div className="space-y-5">
-      <SimulatedBadge />
       <AlertFilters filters={filters} onChange={(f) => { setFilters(f); setPage(1); }} servers={servers} />
       {loading ? <LoadingSpinner label="Loading alerts…" /> : error && result.data.length === 0 ? <ErrorMessage message={error} onRetry={refresh} /> : result.data.length === 0 ? (
-        <div className="card"><EmptyState icon={Bell} title="No alerts found" description="Alerts are generated automatically when simulated metrics exceed a server’s thresholds." /></div>
+        <div className="card"><EmptyState icon={Bell} title="No alerts found" description="Alerts are generated automatically when metrics exceed a server’s thresholds." /></div>
       ) : (
         <>
           <div className="space-y-3">{result.data.map((a) => <AlertCard key={a._id} alert={a} resolving={resolvingId === a._id} onResolve={setConfirm} />)}</div>

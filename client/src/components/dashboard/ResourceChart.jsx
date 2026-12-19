@@ -15,7 +15,7 @@ export default function ResourceChart({ title, data = [], series, range = '1h', 
         </div>
       </div>
       {data.length === 0 ? (
-        <EmptyState icon={ChartIcon} title="No data in this range" description="Metrics appear once the simulator has recorded snapshots." />
+        <EmptyState icon={ChartIcon} title="No data in this range" description="Metrics appear once snapshots are recorded." />
       ) : (
         <div style={{ height }} role="img" aria-label={`${title} chart`}>
           <ResponsiveContainer width="100%" height="100%">
