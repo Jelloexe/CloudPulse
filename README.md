@@ -172,18 +172,27 @@ Backend coverage: registration, login, duplicates, invalid credentials, unauthor
 Frontend coverage: login form, server form validation, dashboard loading / data / error states, key components, polling hook.
 
 ## 9. Screenshots
-Add images to `docs/screenshots/` and reference them here:
 
-| Page | File |
-|---|---|
-| Login | `docs/screenshots/login.png` |
-| Dashboard | `docs/screenshots/dashboard.png` |
-| Servers | `docs/screenshots/servers.png` |
-| Server details | `docs/screenshots/server-details.png` |
-| Monitoring | `docs/screenshots/monitoring.png` |
-| Alerts | `docs/screenshots/alerts.png` |
+### Login
+![Login Page](docs/screenshots/login.png)
 
-Capture tip: run the app with seeded data, open the page in Chrome at 1440×900, press `Win + Shift + S` (or DevTools → `Ctrl+Shift+P` → "Capture screenshot"), save as PNG.
+### Dashboard Overview
+![Dashboard](docs/screenshots/dashboard.jpg)
+
+### Server Management
+![Servers](docs/screenshots/servers.jpg)
+
+### Server Details
+![Server Details](docs/screenshots/server-details.jpg)
+
+### Historical Monitoring & Analytics
+![Monitoring](docs/screenshots/monitoring.jpg)
+
+### Alert Management
+![Alerts](docs/screenshots/alerts.jpg)
+
+### Activity Logs
+![Activity Logs](docs/screenshots/activity-logs.jpg)
 
 ## 10. Deployment
 - **Frontend** (static): `npm run build:client` → deploy `client/dist` to Vercel / Netlify / Cloudflare Pages. Set `VITE_API_URL=https://<your-api>/api` at build time. Add an SPA fallback rewrite to `index.html`.
